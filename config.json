@@ -1,0 +1,238 @@
+{
+    "version":  1,
+    "updatedAt":  "2026-12-23T06:37:30.7654903Z",
+    "idleResetSeconds":  60,
+    "tablets":  {
+
+                },
+    "cars":  [
+                 {
+                     "name":  "Yaris",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/yaris",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/yaris",
+                     "qrEn":  "https://carsales.toyota.com.sa/en/configurator/yaris%20sd?vehicle=137a12b7-a4de-4cb3-be32-7192bdab23ce",
+                     "qrAr":  "https://carsales.toyota.com.sa/en/configurator/yaris%20sd?vehicle=137a12b7-a4de-4cb3-be32-7192bdab23ce"
+                 },
+                 {
+                     "name":  "Corolla",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/corolla",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/corolla",
+                     "qrEn":  "https://carsales.toyota.com.sa/en/configurator/corolla?vehicle=742879BB-B2E4-49DE-BA7C-A2C493B9B5A8",
+                     "qrAr":  "https://carsales.toyota.com.sa/ar/configurator/corolla?vehicle=742879BB-B2E4-49DE-BA7C-A2C493B9B5A8"
+                 },
+                 {
+                     "name":  "Camry",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/camry",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/camry",
+                     "qrEn":  "https://www.toyota.com.sa/en/vehicles/passenger/camry?vehicle=742879BB-B2E4-49DE-BA7C-A2C493B9B5A8",
+                     "qrAr":  "https://www.toyota.com.sa/ar/vehicles/passenger/camry?vehicle=742879BB-B2E4-49DE-BA7C-A2C493B9B5A8"
+                 },
+                 {
+                     "name":  "Crown",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/crown",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/crown",
+                     "qrEn":  "https://carsales.toyota.com.sa/en/configurator/crown?vehicle=14A37943-5A30-4151-86BB-12619DAC169B",
+                     "qrAr":  "https://carsales.toyota.com.sa/ar/configurator/crown?vehicle=14A37943-5A30-4151-86BB-12619DAC169B"
+                 },
+                 {
+                     "name":  "GR86 2026",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/gr86",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/gr86",
+                     "qrEn":  "https://carsales.toyota.com.sa/en/configurator/86?vehicle=9fb62882-bd82-4b6a-80f9-a0b2366064b9",
+                     "qrAr":  "https://carsales.toyota.com.sa/ar/configurator/86?vehicle=9fb62882-bd82-4b6a-80f9-a0b2366064b9"
+                 },
+                 {
+                     "name":  "Supra",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/supra",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/supra",
+                     "qrEn":  "https://carsales.toyota.com.sa/en/configurator/supra?vehicle=9fb62882-bd82-4b6a-80f9-a0b2366064b9",
+                     "qrAr":  "https://carsales.toyota.com.sa/ar/configurator/supra?vehicle=9fb62882-bd82-4b6a-80f9-a0b2366064b9",
+                     "video":  {
+                                   "mode":  "only",
+                                   "folder":  "supra_screensaver",
+                                   "files":  [
+                                                 "supra_1.mp4",
+                                                 "supra_2.mp4",
+                                                 "supra_3.mp4",
+                                                 "supra_4.mp4"
+                                             ],
+                                   "altFiles":  [
+                                                    "2025 - OIDC - Supra 1.MP4",
+                                                    "2025 - OIDC - Supra 2.mp4",
+                                                    "2025 - OIDC - Supra 3.mp4",
+                                                    "2025 - OIDC - Supra 4.mp4"
+                                                ],
+                                   "keywords":  [
+                                                    "supra",
+                                                    "oidc"
+                                                ],
+                                   "max":  4
+                               }
+                 },
+                 {
+                     "name":  "Raize",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/raize",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/raize",
+                     "qrEn":  "https://carsales.toyota.com.sa/en/configurator/raize?vehicle=08DDCDB9-1B88-4B16-9C68-B73B9DB2AC0C",
+                     "qrAr":  "https://carsales.toyota.com.sa/ar/configurator/raize?vehicle=08DDCDB9-1B88-4B16-9C68-B73B9DB2AC0C"
+                 },
+                 {
+                     "name":  "Urban Cruiser",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/urban-cruiser",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/urban-cruiser",
+                     "qrEn":  "https://carsales.toyota.com.sa/en/configurator/urban%20cruiser?vehicle=040AFB03-DEB9-42FD-8899-2021ABD7A03F",
+                     "qrAr":  "https://carsales.toyota.com.sa/ar/configurator/urban%20cruiser?vehicle=040AFB03-DEB9-42FD-8899-2021ABD7A03F"
+                 },
+                 {
+                     "name":  "Veloz",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/veloz",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/veloz",
+                     "qrEn":  "https://carsales.toyota.com.sa/en/configurator/veloz?vehicle=573b9ca5-af4b-4eba-82fb-4c56db6e9b6b",
+                     "qrAr":  "https://carsales.toyota.com.sa/ar/configurator/veloz?vehicle=573b9ca5-af4b-4eba-82fb-4c56db6e9b6b",
+                     "video":  {
+                                   "mode":  "screensaver",
+                                   "folder":  "veloz_screensaver",
+                                   "files":  [
+                                                 "REEL1.mp4"
+                                             ],
+                                   "idleSeconds":  120,
+                                   "touchHint":  true
+                               }
+                 },
+                 {
+                     "name":  "Corolla Cross",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/corollacross",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/corollacross",
+                     "qrEn":  "https://carsales.toyota.com.sa/en/configurator/COROLLA%20CROSS?vehicle=13A9451D-50DE-4724-B106-4245883AB31F",
+                     "qrAr":  "https://carsales.toyota.com.sa/ar/configurator/COROLLA%20CROSS?vehicle=13A9451D-50DE-4724-B106-4245883AB31F"
+                 },
+                 {
+                     "name":  "RAV4",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/rav4",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/rav4",
+                     "qrEn":  "https://carsales.toyota.com.sa/en/configurator/rav%204?vehicle=5271df62-0204-4063-baa8-c3aded8529c9",
+                     "qrAr":  "https://carsales.toyota.com.sa/ar/configurator/rav%204?vehicle=5271df62-0204-4063-baa8-c3aded8529c9"
+                 },
+                 {
+                     "name":  "Innova",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/innova",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/innova",
+                     "qrEn":  "https://carsales.toyota.com.sa/en/configurator/innova?vehicle=5cbe6935-5291-4c88-9b83-36618549b0a2",
+                     "qrAr":  "https://carsales.toyota.com.sa/ar/configurator/innova?vehicle=5cbe6935-5291-4c88-9b83-36618549b0a2"
+                 },
+                 {
+                     "name":  "LC70 Hardtop",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/lc70hardtop",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/lc70hardtop",
+                     "qrEn":  "https://www.toyota.com.sa/en/online-sales?vehicle=df6c3fb0-6ad2-4c16-ae1d-d47f94ddc2aa",
+                     "qrAr":  "https://www.toyota.com.sa/en/online-sales?vehicle=df6c3fb0-6ad2-4c16-ae1d-d47f94ddc2aa"
+                 },
+                 {
+                     "name":  "Fortuner",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/fortuner",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/fortuner",
+                     "qrEn":  "https://carsales.toyota.com.sa/en/configurator/fortuner?vehicle=DB932CCFAE034EA1A94551C8C1688C3F",
+                     "qrAr":  "https://carsales.toyota.com.sa/ar/configurator/fortuner?vehicle=DB932CCFAE034EA1A94551C8C1688C3F"
+                 },
+                 {
+                     "name":  "Highlander",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/highlander",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/highlander",
+                     "qrEn":  "https://carsales.toyota.com.sa/en/configurator/highlander?vehicle=348e99e3-cd45-41b8-a558-c82352f3bf15",
+                     "qrAr":  "https://carsales.toyota.com.sa/ar/configurator/highlander?vehicle=348e99e3-cd45-41b8-a558-c82352f3bf15"
+                 },
+                 {
+                     "name":  "Prado",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/prado",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/prado",
+                     "qrEn":  "https://carsales.toyota.com.sa/en/configurator/prado?vehicle=bdd7f244-3e18-450f-944c-a6c2a0bf843d",
+                     "qrAr":  "https://carsales.toyota.com.sa/ar/configurator/prado?vehicle=bdd7f244-3e18-450f-944c-a6c2a0bf843d"
+                 },
+                 {
+                     "name":  "Land Cruiser",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/lc300",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/lc300",
+                     "qrEn":  "https://carsales.toyota.com.sa/en/configurator/LC300?vehicle=%7BB02807A1-3CB3-4F9D-9974-57F5A7FD63A8%7D",
+                     "qrAr":  "https://carsales.toyota.com.sa/ar/configurator/LC300?vehicle=%7BB02807A1-3CB3-4F9D-9974-57F5A7FD63A8%7D",
+                     "centerTapSwitchesTo":  "Land Cruiser HEV Max 2026"
+                 },
+                 {
+                     "name":  "LC70 Pickup",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/lc70pickup",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/lc70pickup",
+                     "qrEn":  "https://www.toyota.com.sa/en/online-sales?vehicle=df6c3fb0-6ad2-4c16-ae1d-d47f94ddc2aa",
+                     "qrAr":  "https://www.toyota.com.sa/en/online-sales?vehicle=df6c3fb0-6ad2-4c16-ae1d-d47f94ddc2aa"
+                 },
+                 {
+                     "name":  "Hilux DC",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/hilux-2027",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/hilux-2027",
+                     "qrEn":  "https://carsales.toyota.com.sa/en/configurator/hilux%20dc?vehicle=DB932CCFAE034EA1A94551C8C1688C3F",
+                     "qrAr":  "https://carsales.toyota.com.sa/ar/configurator/hilux%20dc?vehicle=DB932CCFAE034EA1A94551C8C1688C3F"
+                 },
+                 {
+                     "name":  "Hilux SC",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/hiluxsc",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/hiluxsc",
+                     "qrEn":  "https://www.toyota.com.sa/en/online-sales?vehicle=df6c3fb0-6ad2-4c16-ae1d-d47f94ddc2aa",
+                     "qrAr":  "https://www.toyota.com.sa/en/online-sales?vehicle=df6c3fb0-6ad2-4c16-ae1d-d47f94ddc2aa"
+                 },
+                 {
+                     "name":  "Lite Ace",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/liteace",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/liteace",
+                     "qrEn":  "https://www.toyota.com.sa/en/online-sales?vehicle=df6c3fb0-6ad2-4c16-ae1d-d47f94ddc2aa",
+                     "qrAr":  "https://www.toyota.com.sa/en/online-sales?vehicle=df6c3fb0-6ad2-4c16-ae1d-d47f94ddc2aa"
+                 },
+                 {
+                     "name":  "Coaster",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/coaster",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/coaster",
+                     "qrEn":  "https://www.toyota.com.sa/en/online-sales?vehicle=df6c3fb0-6ad2-4c16-ae1d-d47f94ddc2aa",
+                     "qrAr":  "https://www.toyota.com.sa/en/online-sales?vehicle=df6c3fb0-6ad2-4c16-ae1d-d47f94ddc2aa"
+                 },
+                 {
+                     "name":  "Hiace Bus",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/hiacebus",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/hiacebus",
+                     "qrEn":  "https://www.toyota.com.sa/en/online-sales?vehicle=df6c3fb0-6ad2-4c16-ae1d-d47f94ddc2aa",
+                     "qrAr":  "https://www.toyota.com.sa/en/online-sales?vehicle=df6c3fb0-6ad2-4c16-ae1d-d47f94ddc2aa"
+                 },
+                 {
+                     "name":  "Hiace Van",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/hiacevan",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/hiacevan",
+                     "qrEn":  "https://www.toyota.com.sa/en/online-sales?vehicle=df6c3fb0-6ad2-4c16-ae1d-d47f94ddc2aa",
+                     "qrAr":  "https://www.toyota.com.sa/en/online-sales?vehicle=df6c3fb0-6ad2-4c16-ae1d-d47f94ddc2aa"
+                 },
+                 {
+                     "name":  "Land Cruiser HEV Max 2026",
+                     "en":  "https://www.toyota.com.sa/en/kiosk/lc300-hev-max",
+                     "ar":  "https://www.toyota.com.sa/ar/kiosk/lc300-hev-max",
+                     "qrEn":  "https://carsales.toyota.com.sa/en/configurator/LC300?vehicle=%7BB02807A1-3CB3-4F9D-9974-57F5A7FD63A8%7D",
+                     "qrAr":  "https://carsales.toyota.com.sa/ar/configurator/LC300?vehicle=%7BB02807A1-3CB3-4F9D-9974-57F5A7FD63A8%7D",
+                     "centerTapSwitchesTo":  "Land Cruiser"
+                 },
+                 {
+                     "name":  "BZ4X",
+                     "en":  "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=rGBfiyDkgEKwpQ1v1-ry1_tX3aY0kWtEkR47pSa9htNUNDVVUlo0Wlg1T0ZKSlQzM0FJUkRHVDc3My4u\u0026origin=QRCode",
+                     "ar":  "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=rGBfiyDkgEKwpQ1v1-ry1_tX3aY0kWtEkR47pSa9htNUNDVVUlo0Wlg1T0ZKSlQzM0FJUkRHVDc3My4u\u0026origin=QRCode",
+                     "qrEn":  "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=rGBfiyDkgEKwpQ1v1-ry1_tX3aY0kWtEkR47pSa9htNUNDVVUlo0Wlg1T0ZKSlQzM0FJUkRHVDc3My4u\u0026origin=QRCode",
+                     "qrAr":  "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=rGBfiyDkgEKwpQ1v1-ry1_tX3aY0kWtEkR47pSa9htNUNDVVUlo0Wlg1T0ZKSlQzM0FJUkRHVDc3My4u\u0026origin=QRCode",
+                     "video":  {
+                                   "mode":  "only",
+                                   "folder":  "bz4x_screensaver",
+                                   "files":  [
+                                                 "bz4x.mp4"
+                                             ],
+                                   "altFiles":  [
+                                                    "bz4x (2).mp4"
+                                                ],
+                                   "keywords":  [
+                                                    "bz4x"
+                                                ],
+                                   "max":  1
+                               }
+                 }
+             ]
+}
