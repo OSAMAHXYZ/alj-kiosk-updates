@@ -47,6 +47,46 @@
   details ol { margin: 8px 0 0 18px; padding: 0; }
   code { background: #12141a; padding: 1px 6px; border-radius: 5px; }
   .grow { flex: 1; min-width: 220px; }
+  .livehead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .livehead h2 { margin: 0; }
+  .pill { font-size: 12px; padding: 4px 10px; border-radius: 20px; background: #2a2f38; color: var(--muted); }
+  .pill.ok { background: rgba(46,204,113,.15); color: var(--ok); }
+  .pill.bad { background: rgba(255,93,93,.15); color: var(--bad); }
+  .counts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .livegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 14px; }
+  .tcard { background: #12141a; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer; transition: transform .15s, border-color .15s; display: flex; flex-direction: column; }
+  .tcard:hover { transform: translateY(-2px); border-color: #4a515e; }
+  .tcard.offline { opacity: .6; }
+  .shot { position: relative; background: #000; min-height: 170px; display: flex; align-items: center; justify-content: center; }
+  .shot img { width: 100%; max-height: 360px; object-fit: contain; display: block; }
+  .shot .noimg { color: #59606b; font-size: 13px; padding: 30px; text-align: center; }
+  .shot .badge { position: absolute; top: 10px; left: 10px; font-size: 11px; font-weight: 700; letter-spacing: .6px; padding: 3px 9px; border-radius: 20px; background: rgba(0,0,0,.7); }
+  .badge.live { color: #fff; background: var(--red); }
+  .badge.live::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #fff; margin-right: 6px; animation: blink 1.2s infinite; vertical-align: 1px; }
+  .badge.late { color: var(--warn); } .badge.off { color: var(--bad); }
+  @keyframes blink { 50% { opacity: .2; } }
+  .shot .age { position: absolute; bottom: 8px; right: 10px; font-size: 11px; color: #cfd3da; background: rgba(0,0,0,.65); padding: 2px 8px; border-radius: 10px; }
+  .tinfo { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .tname { font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  .tname small { color: var(--muted); font-weight: 400; font-size: 12px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--bad); flex: none; }
+  .dot.on { background: var(--ok); box-shadow: 0 0 0 3px rgba(46,204,113,.18); } .dot.late { background: var(--warn); }
+  .tcar { color: #ff8a93; font-size: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #232832; color: #b8bfca; }
+  .chip.warn { color: var(--warn); } .chip.bad { color: var(--bad); }
+  .empty { color: var(--muted); padding: 26px; text-align: center; border: 1px dashed var(--line); border-radius: 12px; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.8); display: none; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
+  .modal.open { display: flex; }
+  .mbox { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; max-width: 1100px; width: 100%; max-height: 94vh; overflow: auto; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); }
+  .mbox .shot { min-height: 300px; border-radius: 16px 0 0 16px; }
+  .mbox .shot img { max-height: 88vh; }
+  .mside { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .mside h3 { margin: 0; font-size: 19px; }
+  .kv { display: grid; grid-template-columns: 110px 1fr; gap: 6px 10px; font-size: 13px; }
+  .kv span:nth-child(odd) { color: var(--muted); }
+  .kv span { word-break: break-all; }
+  @media (max-width: 800px) { .mbox { grid-template-columns: 1fr; } .mbox .shot { border-radius: 16px 16px 0 0; } }
   .addbox { border: 1px dashed var(--red); border-radius: 12px; padding: 14px 16px; background: #181b21; }
   .addbox h3 { margin: 0 0 10px; font-size: 15px; }
   .addgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
@@ -65,6 +105,21 @@
 </header>
 
 <main>
+  <section id="liveSec">
+    <div class="livehead">
+      <h2>Live view</h2>
+      <div class="counts" id="liveCounts"></div>
+      <span class="spacer" style="flex:1"></span>
+      <span id="liveState" class="pill">Not connected</span>
+    </div>
+    <p class="hint" style="margin-top:6px">Every tablet's screen and status. While this page is open, pictures refresh every few seconds. Tap a tablet for a big view.</p>
+    <div id="liveKeyRow" class="row">
+      <input id="liveKey" type="password" placeholder="Live view key (e.g. ALJ-...)" class="grow" autocomplete="off">
+      <button id="btnLiveKey" class="primary">Show live view</button>
+    </div>
+    <div id="liveGrid" class="livegrid"></div>
+  </section>
+
   <section id="connect">
     <h2>1. Connect to publish</h2>
     <p class="hint">You can view everything without connecting. To save changes you need a GitHub access token (one time, stored only in this browser).</p>
@@ -128,6 +183,23 @@
     </div>
   </section>
 </main>
+
+<div class="modal" id="modal">
+  <div class="mbox">
+    <div class="shot" id="mShot"><div class="noimg">No picture yet</div></div>
+    <div class="mside">
+      <div class="row" style="justify-content:space-between"><h3 id="mName"></h3><button class="icon" id="mClose" title="Close">&#10005;</button></div>
+      <div id="mState"></div>
+      <div class="kv" id="mKv"></div>
+      <label style="font-size:13px;color:var(--muted);margin-top:6px">Car for this tablet
+        <select id="mCar" style="width:100%;margin-top:4px"></select></label>
+      <span style="font-size:12px;color:var(--muted)">Changing the car here needs <b>Save &amp; publish</b> at the bottom.</span>
+      <div class="row" style="margin-top:auto">
+        <button id="mForget" title="Remove from live view until it reports again">Remove from live view</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="bar">
   <span id="msg" class="msg">Loading...</span>
@@ -292,7 +364,8 @@ function validate() {
 }
 
 function buildOutput() {
-  const out = { version: (cfg.version || 0) + 1, updatedAt: new Date().toISOString(),
+  const { cars: _c, tablets: _t, ...rest } = cfg;
+  const out = { ...rest, version: (cfg.version || 0) + 1, updatedAt: new Date().toISOString(),
     idleResetSeconds: parseInt($('idle').value, 10), tablets: {}, cars: [] };
   tablets.forEach(t => { const o = {}; if (t.name) o.name = t.name; if (t.car) o.car = t.car; out.tablets[t.id] = o; });
   cfg.cars.forEach(c => {
@@ -377,7 +450,157 @@ $('search').oninput = renderCars;
 $('idle').oninput = () => markDirty();
 window.onbeforeunload = e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } };
 
-checkToken().then(() => loadConfig()).catch(e => setMsg(e.message, 'bad'));
+// ------------------------------------------------------------------ live view
+const liveKeyName = 'aljKioskLiveKey';
+const live = { tablets: [], now: 0, skew: 0, shots: {}, timer: null, openId: null, error: '' };
+const liveKey = () => localStorage.getItem(liveKeyName) || '';
+const liveUrl = () => (cfg && cfg.liveUrl ? cfg.liveUrl.replace(/\/$/, '') : '');
+
+function ago(ms) {
+  const s = Math.max(0, Math.round(ms / 1000));
+  if (s < 60) return s + 's ago';
+  if (s < 3600) return Math.round(s / 60) + ' min ago';
+  if (s < 86400) return Math.round(s / 3600) + ' h ago';
+  return Math.round(s / 86400) + ' days ago';
+}
+function stateOf(t) {
+  const age = live.now - t.lastSeen;
+  if (age < 150000) return 'on';
+  if (age < 600000) return 'late';
+  return 'off';
+}
+function displayName(t) {
+  const c = tablets.find(x => x.id === t.id);
+  return (c && c.name) || t.name || ('Tablet ' + t.id);
+}
+
+async function livePoll() {
+  clearTimeout(live.timer);
+  if (!liveKey() || !liveUrl()) { renderLive(); return; }
+  if (document.hidden) { live.timer = setTimeout(livePoll, 4000); return; }
+  try {
+    const r = await fetch(liveUrl() + '/api/tablets', { headers: { Authorization: 'Bearer ' + liveKey() }, cache: 'no-store' });
+    if (r.status === 401) { live.error = 'Wrong live view key'; localStorage.removeItem(liveKeyName); renderLive(); return; }
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    live.now = data.now; live.tablets = data.tablets; live.error = '';
+    await Promise.all(live.tablets.filter(t => t.hasScreen && live.shots[t.id]?.at !== t.screenAt).map(fetchShot));
+  } catch (e) { live.error = 'Live service unreachable'; }
+  renderLive();
+  live.timer = setTimeout(livePoll, 4000);
+}
+
+async function fetchShot(t) {
+  try {
+    const r = await fetch(liveUrl() + '/api/screen/' + encodeURIComponent(t.id), { headers: { Authorization: 'Bearer ' + liveKey() }, cache: 'no-store' });
+    if (!r.ok) return;
+    const url = URL.createObjectURL(await r.blob());
+    if (live.shots[t.id]) URL.revokeObjectURL(live.shots[t.id].url);
+    live.shots[t.id] = { url, at: t.screenAt };
+  } catch { /* try again next poll */ }
+}
+
+function shotHtml(t, st) {
+  const shot = live.shots[t.id];
+  const fresh = shot && live.now - t.screenAt < 30000 && st === 'on';
+  const badge = st === 'off' ? '<span class="badge off">OFFLINE</span>'
+    : st === 'late' ? '<span class="badge late">LATE</span>'
+    : fresh ? '<span class="badge live">LIVE</span>' : '<span class="badge">ONLINE</span>';
+  const img = shot ? `<img src="${shot.url}" alt="">` : `<div class="noimg">${t.screenOn === false ? 'Screen is off' : 'No picture yet'}</div>`;
+  const age = shot ? `<span class="age">picture ${ago(live.now - t.screenAt)}</span>` : '';
+  return img + badge + age;
+}
+
+function chipsHtml(t) {
+  const c = [];
+  if (t.screen) c.push(`<span class="chip">${esc(t.screen)}</span>`);
+  if (t.battery != null) c.push(`<span class="chip ${t.battery < 20 && !t.charging ? 'bad' : ''}">${t.charging ? '&#9889; ' : ''}${t.battery}%</span>`);
+  if (t.network) c.push(`<span class="chip ${t.network === 'Offline' ? 'bad' : ''}">${esc(t.network)}</span>`);
+  if (t.version) c.push(`<span class="chip">v${esc(t.version)}</span>`);
+  if (t.lock && /OFF|partly/i.test(t.lock)) c.push('<span class="chip warn">Lock off</span>');
+  return c.join('');
+}
+
+function renderLive() {
+  const grid = $('liveGrid'), state = $('liveState');
+  const hasKey = !!liveKey();
+  $('liveKeyRow').style.display = hasKey ? 'none' : 'flex';
+  if (!liveUrl()) { state.textContent = 'Live service not set up'; state.className = 'pill bad'; grid.innerHTML = ''; return; }
+  if (!hasKey) {
+    state.textContent = live.error || 'Enter the live view key'; state.className = 'pill ' + (live.error ? 'bad' : '');
+    grid.innerHTML = ''; $('liveCounts').innerHTML = ''; return;
+  }
+  state.textContent = live.error || 'Connected - updating live'; state.className = 'pill ' + (live.error ? 'bad' : 'ok');
+  const list = live.tablets;
+  const n = { on: 0, late: 0, off: 0 };
+  list.forEach(t => n[stateOf(t)]++);
+  $('liveCounts').innerHTML = `<span class="pill ok">${n.on} online</span>` + (n.late ? `<span class="pill">${n.late} late</span>` : '') + (n.off ? `<span class="pill bad">${n.off} offline</span>` : '');
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1">No tablets have reported yet. Tablets with app version 2.5 or newer appear here within a minute of being switched on.</div>';
+  } else {
+    grid.innerHTML = '';
+    list.forEach(t => {
+      const st = stateOf(t);
+      const card = document.createElement('div');
+      card.className = 'tcard' + (st === 'off' ? ' offline' : '');
+      card.innerHTML = `
+        <div class="shot">${shotHtml(t, st)}</div>
+        <div class="tinfo">
+          <div class="tname"><span class="dot ${st === 'on' ? 'on' : st}"></span>${esc(displayName(t))} <small>${esc(t.id)}</small></div>
+          <div class="tcar">${esc(t.car || 'No car selected')}</div>
+          <div class="chips">${chipsHtml(t)}</div>
+          <div style="font-size:11px;color:var(--muted)">Last report ${ago(live.now - t.lastSeen)}</div>
+        </div>`;
+      card.onclick = () => openModal(t.id);
+      grid.appendChild(card);
+    });
+  }
+  if (live.openId) renderModal();
+}
+
+function openModal(id) { live.openId = id; $('modal').classList.add('open'); renderModal(); }
+function closeModal() { live.openId = null; $('modal').classList.remove('open'); }
+function renderModal() {
+  const t = live.tablets.find(x => x.id === live.openId);
+  if (!t) { closeModal(); return; }
+  const st = stateOf(t);
+  $('mShot').innerHTML = shotHtml(t, st);
+  $('mName').textContent = displayName(t);
+  $('mState').innerHTML = `<span class="pill ${st === 'on' ? 'ok' : st === 'off' ? 'bad' : ''}">${st === 'on' ? 'Online' : st === 'late' ? 'Late' : 'Offline'} &middot; last report ${ago(live.now - t.lastSeen)}</span>`;
+  const rows = [
+    ['Tablet ID', t.id], ['Showing', t.car || '-'], ['Screen', t.screen || '-'], ['Page', t.url || '-'],
+    ['Battery', t.battery != null ? t.battery + '%' + (t.charging ? ' (charging)' : '') : '-'], ['Network', t.network || '-'],
+    ['Kiosk lock', t.lock || '-'], ['App version', t.version || '-'], ['Device', (t.model || '-') + (t.android ? ' · Android ' + t.android : '')],
+    ['Running for', t.uptimeMin != null ? (t.uptimeMin < 120 ? t.uptimeMin + ' min' : Math.round(t.uptimeMin / 60) + ' h') : '-'],
+    ['First seen', t.firstSeen ? new Date(t.firstSeen).toLocaleString() : '-'],
+  ];
+  $('mKv').innerHTML = rows.map(([k, v]) => `<span>${k}</span><span>${esc(v)}</span>`).join('');
+  const sel = $('mCar');
+  if (document.activeElement !== sel) {
+    const entry = tablets.find(x => x.id === t.id);
+    sel.innerHTML = ['<option value="">— tablet decides —</option>'].concat(carNames().map(n => `<option ${entry && entry.car === n ? 'selected' : ''}>${esc(n)}</option>`)).join('');
+  }
+}
+$('mCar').onchange = e => {
+  const id = live.openId; if (!id) return;
+  let entry = tablets.find(x => x.id === id);
+  if (!entry) { const t = live.tablets.find(x => x.id === id); entry = { id, name: t?.name || '', car: '' }; tablets.push(entry); }
+  entry.car = e.target.value; renderTablets(); markDirty();
+  setMsg(`Car for ${displayName({ id, name: entry.name })} changed. Press Save & publish to send it.`, 'warn');
+};
+$('mClose').onclick = closeModal;
+$('modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+$('mForget').onclick = async () => {
+  const id = live.openId; if (!id || !confirm('Remove this tablet from the live view? It comes back the next time it reports.')) return;
+  await fetch(liveUrl() + '/api/forget/' + encodeURIComponent(id), { method: 'POST', headers: { Authorization: 'Bearer ' + liveKey() } });
+  closeModal(); livePoll();
+};
+$('btnLiveKey').onclick = () => { const v = $('liveKey').value.trim(); if (!v) return; localStorage.setItem(liveKeyName, v); $('liveKey').value = ''; live.error = ''; livePoll(); };
+$('liveKey').onkeydown = e => { if (e.key === 'Enter') $('btnLiveKey').click(); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden) livePoll(); });
+
+checkToken().then(() => loadConfig()).then(() => livePoll()).catch(e => { setMsg(e.message, 'bad'); livePoll(); });
 </script>
 </body>
 </html>
