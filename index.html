@@ -47,6 +47,12 @@
   details ol { margin: 8px 0 0 18px; padding: 0; }
   code { background: #12141a; padding: 1px 6px; border-radius: 5px; }
   .grow { flex: 1; min-width: 220px; }
+  .addbox { border: 1px dashed var(--red); border-radius: 12px; padding: 14px 16px; background: #181b21; }
+  .addbox h3 { margin: 0 0 10px; font-size: 15px; }
+  .addgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .addgrid label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+  .addgrid label input { font-size: 15px; color: var(--text); }
+  .addgrid small { color: #6f7885; }
   @media (max-width: 900px) { main { padding: 16px 10px 120px; } header { padding: 14px 12px; } table, tbody, tr, td { display: block; } th { display: none; } tr { border-top: 1px solid var(--line); padding: 8px 0; } }
 </style>
 </head>
@@ -92,9 +98,22 @@
   <section>
     <h2>3. Cars</h2>
     <p class="hint">Page links and QR links for each car. The Arabic fields fill in automatically from the English ones. Cars with a video keep their video settings.</p>
-    <div class="row" style="margin-bottom:10px">
+    <div class="addbox">
+      <h3>Add a new car</h3>
+      <div class="addgrid">
+        <label>Car name<input id="newName" placeholder="e.g. Corolla Cross"></label>
+        <label>Page link (English)<input id="newEn" placeholder="https://www.toyota.com.sa/en/kiosk/..."></label>
+        <label>Page link (Arabic) <small>auto</small><input id="newAr" placeholder="filled from English"></label>
+        <label>QR link (English) <small>optional</small><input id="newQrEn" placeholder="https://carsales.toyota.com.sa/en/configurator/..."></label>
+        <label>QR link (Arabic) <small>auto</small><input id="newQrAr" placeholder="filled from English"></label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button id="btnAddCar" class="primary">+ Add this car</button>
+        <span id="addErr" class="status bad"></span>
+      </div>
+    </div>
+    <div class="row" style="margin:16px 0 10px">
       <input id="search" placeholder="Search cars..." class="grow">
-      <button id="btnAddCar" class="primary">+ Add car</button>
     </div>
     <table>
       <thead><tr><th style="width:34px">#</th><th style="width:200px">Car name</th><th>Page links (EN / AR)</th><th>QR links (EN / AR)</th><th style="width:130px"></th></tr></thead>
@@ -326,7 +345,32 @@ $('btnConnect').onclick = async () => {
 };
 $('btnForget').onclick = async () => { localStorage.removeItem(tokenKey); await checkToken(); markDirty(dirty); };
 $('btnAddTablet').onclick = () => { tablets.push({ id: '', name: '', car: '' }); renderTablets(); markDirty(); };
-$('btnAddCar').onclick = () => { cfg.cars.push({ name: '', en: '', ar: '', qrEn: '', qrAr: '' }); $('search').value = ''; renderCars(); markDirty(); window.scrollTo(0, document.body.scrollHeight); };
+function autoAr(enId, arId) {
+  const en = $(enId), ar = $(arId);
+  en.addEventListener('input', () => { if (!ar.dataset.manual) ar.value = en.value.includes('/en/') ? en.value.replace('/en/', '/ar/') : ''; });
+  ar.addEventListener('input', () => { ar.dataset.manual = ar.value ? '1' : ''; });
+}
+autoAr('newEn', 'newAr'); autoAr('newQrEn', 'newQrAr');
+
+$('btnAddCar').onclick = () => {
+  if (!cfg) return;
+  const car = { name: $('newName').value.trim(), en: $('newEn').value.trim(), ar: $('newAr').value.trim(),
+    qrEn: $('newQrEn').value.trim(), qrAr: $('newQrAr').value.trim() };
+  const err = !car.name ? 'Enter the car name.'
+    : cfg.cars.some(c => (c.name || '').toLowerCase() === car.name.toLowerCase()) ? `"${car.name}" already exists.`
+    : !/^https?:\/\//.test(car.en) ? 'The English page link must start with http.'
+    : (car.qrEn && !/^https?:\/\//.test(car.qrEn)) ? 'The QR link must start with http.' : '';
+  $('addErr').textContent = err;
+  if (err) return;
+  if (!car.ar) car.ar = car.en;
+  if (!car.qrAr && car.qrEn) car.qrAr = car.qrEn.includes('/en/') ? car.qrEn.replace('/en/', '/ar/') : car.qrEn;
+  cfg.cars.push(car);
+  ['newName', 'newEn', 'newAr', 'newQrEn', 'newQrAr'].forEach(id => { $(id).value = ''; delete $(id).dataset.manual; });
+  $('search').value = '';
+  render(); markDirty();
+  setMsg(`"${car.name}" added at the bottom of the list. Press Save & publish to send it to the tablets.`, 'warn');
+  const rows = $('cars').rows; rows[rows.length - 1]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+};
 $('btnSave').onclick = save;
 $('btnReload').onclick = () => loadConfig().catch(e => setMsg(e.message, 'bad'));
 $('search').oninput = renderCars;
