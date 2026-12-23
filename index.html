@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALJ Kiosk Controller</title>
+<style>
+  :root {
+    --red: #eb0a1e; --red-dark: #b8000f; --ink: #14161a; --panel: #1d2026; --line: #2d323b;
+    --text: #eef0f3; --muted: #9aa3b0; --ok: #2ecc71; --warn: #f5a524; --bad: #ff5d5d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--text); font: 15px/1.45 "Segoe UI", system-ui, sans-serif; }
+  header { display: flex; align-items: center; gap: 14px; padding: 18px 28px; background: #000; border-bottom: 3px solid var(--red); position: sticky; top: 0; z-index: 10; }
+  header h1 { margin: 0; font-size: 20px; letter-spacing: .5px; }
+  header .sub { color: var(--muted); font-size: 13px; }
+  header .spacer { flex: 1; }
+  main { max-width: 1280px; margin: 0 auto; padding: 24px 28px 120px; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-bottom: 22px; }
+  section h2 { margin: 0 0 4px; font-size: 17px; }
+  section p.hint { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  input, select { background: #12141a; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; min-width: 0; }
+  input:focus, select:focus { outline: 2px solid var(--red); border-color: transparent; }
+  input.bad { outline: 2px solid var(--bad); }
+  button { background: #2a2f38; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; font: inherit; cursor: pointer; }
+  button:hover { background: #343a45; }
+  button.primary { background: var(--red); border-color: var(--red); font-weight: 600; }
+  button.primary:hover { background: var(--red-dark); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.icon { padding: 6px 9px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); padding: 6px 6px; }
+  td { padding: 5px 6px; vertical-align: top; }
+  tr + tr td { border-top: 1px solid var(--line); }
+  td input { width: 100%; }
+  td .stack { display: flex; flex-direction: column; gap: 6px; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #2f3540; color: var(--muted); margin: 2px 4px 0 0; }
+  .tag.video { background: #3a2a10; color: var(--warn); }
+  .num { color: var(--muted); width: 30px; padding-top: 12px; }
+  .status { font-size: 13px; padding: 4px 0; }
+  .status.ok { color: var(--ok); } .status.warn { color: var(--warn); } .status.bad { color: var(--bad); }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: #000; border-top: 3px solid var(--red); padding: 12px 28px; display: flex; align-items: center; gap: 14px; z-index: 10; }
+  .bar .msg { flex: 1; font-size: 14px; }
+  details { margin-top: 12px; color: var(--muted); font-size: 13px; }
+  details summary { cursor: pointer; color: var(--text); }
+  details ol { margin: 8px 0 0 18px; padding: 0; }
+  code { background: #12141a; padding: 1px 6px; border-radius: 5px; }
+  .grow { flex: 1; min-width: 220px; }
+  @media (max-width: 900px) { main { padding: 16px 10px 120px; } header { padding: 14px 12px; } table, tbody, tr, td { display: block; } th { display: none; } tr { border-top: 1px solid var(--line); padding: 8px 0; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>ALJ Kiosk Controller</h1>
+  <span class="sub">Edit cars, links and what each tablet shows. Tablets update within a minute.</span>
+  <span class="spacer"></span>
+  <span id="conn" class="status warn">Not connected</span>
+</header>
+
+<main>
+  <section id="connect">
+    <h2>1. Connect to publish</h2>
+    <p class="hint">You can view everything without connecting. To save changes you need a GitHub access token (one time, stored only in this browser).</p>
+    <div class="row">
+      <input id="token" type="password" placeholder="GitHub access token" class="grow" autocomplete="off">
+      <button id="btnConnect" class="primary">Connect</button>
+      <button id="btnForget">Forget token</button>
+    </div>
+    <details>
+      <summary>How do I get a token?</summary>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:#ff8a93">github.com/settings/personal-access-tokens/new</a></li>
+        <li>Name: <code>ALJ Kiosk controller</code>, expiration: choose the longest.</li>
+        <li>Repository access: <b>Only select repositories</b> and pick <code>alj-kiosk-updates</code>.</li>
+        <li>Permissions &rarr; Repository permissions &rarr; <b>Contents: Read and write</b>.</li>
+        <li>Generate, copy the token, paste it above and press Connect.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section>
+    <h2>2. Tablets</h2>
+    <p class="hint">Each tablet shows its <b>Tablet ID</b> at the bottom of its admin panel (hidden corner + password). Pick which car it should show. A tablet follows the car you pick here whenever you change it.</p>
+    <table>
+      <thead><tr><th style="width:150px">Tablet ID</th><th style="width:260px">Name (for you)</th><th>Car to show</th><th style="width:60px"></th></tr></thead>
+      <tbody id="tablets"></tbody>
+    </table>
+    <div class="row" style="margin-top:12px"><button id="btnAddTablet">+ Add tablet</button></div>
+  </section>
+
+  <section>
+    <h2>3. Cars</h2>
+    <p class="hint">Page links and QR links for each car. The Arabic fields fill in automatically from the English ones. Cars with a video keep their video settings.</p>
+    <div class="row" style="margin-bottom:10px">
+      <input id="search" placeholder="Search cars..." class="grow">
+      <button id="btnAddCar" class="primary">+ Add car</button>
+    </div>
+    <table>
+      <thead><tr><th style="width:34px">#</th><th style="width:200px">Car name</th><th>Page links (EN / AR)</th><th>QR links (EN / AR)</th><th style="width:130px"></th></tr></thead>
+      <tbody id="cars"></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>4. Settings</h2>
+    <div class="row">
+      <label>Go back to the start page after <input id="idle" type="number" min="15" max="3600" style="width:90px"> seconds without touch</label>
+    </div>
+  </section>
+</main>
+
+<div class="bar">
+  <span id="msg" class="msg">Loading...</span>
+  <button id="btnReload">Discard changes</button>
+  <button id="btnSave" class="primary" disabled>Save &amp; publish</button>
+</div>
+
+<script>
+const REPO = 'OSAMAHXYZ/alj-kiosk-updates';
+const FILE = 'config.json';
+const BRANCH = 'main';
+const API = `https://api.github.com/repos/${REPO}/contents/${FILE}`;
+const RAW = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${FILE}`;
+
+const $ = id => document.getElementById(id);
+let cfg = null;        // working copy
+let tablets = [];      // [{id, name, car}]
+let dirty = false;
+
+const tokenKey = 'aljKioskToken';
+const getToken = () => localStorage.getItem(tokenKey) || '';
+
+function setMsg(text, cls) { const m = $('msg'); m.textContent = text; m.className = 'msg status ' + (cls || ''); }
+function markDirty(v = true) { dirty = v; $('btnSave').disabled = !v || !getToken(); if (v) setMsg('Unsaved changes', 'warn'); }
+
+function b64decode(b64) {
+  const bin = atob(b64.replace(/\n/g, ''));
+  return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+}
+function b64encode(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin);
+}
+const authHeaders = () => ({ 'Authorization': 'Bearer ' + getToken(), 'Accept': 'application/vnd.github+json' });
+
+async function loadConfig() {
+  setMsg('Loading...');
+  let text;
+  if (getToken()) {
+    const r = await fetch(`${API}?ref=${BRANCH}&t=${Date.now()}`, { headers: authHeaders(), cache: 'no-store' });
+    if (r.status === 401 || r.status === 403) throw new Error('Token rejected. Check it has Contents read/write on ' + REPO);
+    if (!r.ok) throw new Error('GitHub answered ' + r.status);
+    text = b64decode((await r.json()).content);
+  } else {
+    const r = await fetch(`${RAW}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!r.ok) throw new Error('Could not read the settings (' + r.status + ')');
+    text = await r.text();
+  }
+  cfg = JSON.parse(text);
+  cfg.cars = cfg.cars || [];
+  cfg.tablets = cfg.tablets || {};
+  tablets = Object.entries(cfg.tablets).map(([id, t]) => ({ id, name: t.name || '', car: t.car || '' }));
+  $('idle').value = cfg.idleResetSeconds || 60;
+  render();
+  markDirty(false);
+  setMsg(`Loaded ${cfg.cars.length} cars and ${tablets.length} tablets` + (getToken() ? '' : ' (view only, connect to save)'), 'ok');
+}
+
+function carNames() { return cfg.cars.map(c => c.name).filter(Boolean); }
+
+function render() { renderTablets(); renderCars(); }
+
+function renderTablets() {
+  const body = $('tablets'); body.innerHTML = '';
+  if (!tablets.length) body.innerHTML = '<tr><td colspan="4" style="color:var(--muted)">No tablets yet. Each tablet keeps its own car until you add it here.</td></tr>';
+  tablets.forEach((t, i) => {
+    const tr = document.createElement('tr');
+    const opts = ['<option value="">— tablet decides —</option>']
+      .concat(carNames().map(n => `<option ${n === t.car ? 'selected' : ''}>${esc(n)}</option>`)).join('');
+    tr.innerHTML = `
+      <td><input value="${esc(t.id)}" placeholder="e.g. 4F2A9C" style="text-transform:uppercase"></td>
+      <td><input value="${esc(t.name)}" placeholder="e.g. Showroom door"></td>
+      <td><select>${opts}</select></td>
+      <td><button class="icon" title="Remove">&#10005;</button></td>`;
+    const [idIn, nameIn] = tr.querySelectorAll('input');
+    idIn.oninput = () => { t.id = idIn.value.trim().toUpperCase(); markDirty(); };
+    nameIn.oninput = () => { t.name = nameIn.value; markDirty(); };
+    tr.querySelector('select').onchange = e => { t.car = e.target.value; markDirty(); };
+    tr.querySelector('button').onclick = () => { tablets.splice(i, 1); renderTablets(); markDirty(); };
+    body.appendChild(tr);
+  });
+}
+
+function renderCars() {
+  const q = $('search').value.trim().toLowerCase();
+  const body = $('cars'); body.innerHTML = '';
+  cfg.cars.forEach((c, i) => {
+    if (q && !(c.name || '').toLowerCase().includes(q) && !(c.en || '').toLowerCase().includes(q)) return;
+    const tr = document.createElement('tr');
+    const tags = [];
+    if (c.video) tags.push(`<span class="tag video">${c.video.mode === 'only' ? 'Video only' : 'Video screensaver'}</span>`);
+    if (c.centerTapSwitchesTo) tags.push(`<span class="tag">Switches to ${esc(c.centerTapSwitchesTo)}</span>`);
+    tr.innerHTML = `
+      <td class="num">${i + 1}</td>
+      <td><div class="stack"><input data-f="name" value="${esc(c.name)}" placeholder="Car name"><div>${tags.join('')}</div></div></td>
+      <td><div class="stack"><input data-f="en" value="${esc(c.en)}" placeholder="English page link"><input data-f="ar" value="${esc(c.ar)}" placeholder="Arabic page link"></div></td>
+      <td><div class="stack"><input data-f="qrEn" value="${esc(c.qrEn)}" placeholder="English QR link"><input data-f="qrAr" value="${esc(c.qrAr)}" placeholder="Arabic QR link"></div></td>
+      <td><div class="row" style="gap:5px">
+        <button class="icon" data-a="open" title="Open page">&#8599;</button>
+        <button class="icon" data-a="up" title="Move up">&#9650;</button>
+        <button class="icon" data-a="down" title="Move down">&#9660;</button>
+        <button class="icon" data-a="del" title="Delete">&#10005;</button></div></td>`;
+    tr.querySelectorAll('input').forEach(inp => {
+      inp.oninput = () => {
+        const f = inp.dataset.f, old = c[f];
+        c[f] = inp.value.trim();
+        markDirty();
+      };
+      inp.onchange = () => {
+        const f = inp.dataset.f;
+        if (f === 'name') renameInTablets(inp._old ?? '', c.name);
+        if (f === 'en' && !c.ar && c.en.includes('/en/')) { c.ar = c.en.replace('/en/', '/ar/'); renderCars(); }
+        if (f === 'qrEn' && !c.qrAr && c.qrEn.includes('/en/')) { c.qrAr = c.qrEn.replace('/en/', '/ar/'); renderCars(); }
+        if (f === 'name') renderTablets();
+      };
+      inp.onfocus = () => { inp._old = c[inp.dataset.f]; };
+    });
+    tr.querySelector('[data-a=open]').onclick = () => c.en && window.open(c.en, '_blank');
+    tr.querySelector('[data-a=up]').onclick = () => move(i, -1);
+    tr.querySelector('[data-a=down]').onclick = () => move(i, 1);
+    tr.querySelector('[data-a=del]').onclick = () => {
+      if (!confirm(`Delete "${c.name || 'this car'}"?`)) return;
+      cfg.cars.splice(i, 1); tablets.forEach(t => { if (t.car === c.name) t.car = ''; });
+      render(); markDirty();
+    };
+    body.appendChild(tr);
+  });
+}
+
+function renameInTablets(oldName, newName) {
+  if (!oldName || oldName === newName) return;
+  tablets.forEach(t => { if (t.car === oldName) t.car = newName; });
+}
+function move(i, d) {
+  const j = i + d; if (j < 0 || j >= cfg.cars.length) return;
+  [cfg.cars[i], cfg.cars[j]] = [cfg.cars[j], cfg.cars[i]];
+  renderCars(); markDirty();
+}
+function esc(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+
+function validate() {
+  const names = new Set();
+  for (const c of cfg.cars) {
+    if (!c.name) return 'A car has no name.';
+    const key = c.name.toLowerCase();
+    if (names.has(key)) return `Two cars are called "${c.name}".`;
+    names.add(key);
+    if (!/^https?:\/\//.test(c.en || '')) return `"${c.name}": the English page link must start with http.`;
+    for (const f of ['ar', 'qrEn', 'qrAr']) if (c[f] && !/^https?:\/\//.test(c[f])) return `"${c.name}": ${f} must be a link starting with http.`;
+  }
+  const ids = new Set();
+  for (const t of tablets) {
+    if (!t.id) return 'A tablet has no ID.';
+    if (ids.has(t.id)) return `Tablet ID ${t.id} is listed twice.`;
+    ids.add(t.id);
+    if (t.car && !cfg.cars.some(c => c.name === t.car)) return `Tablet ${t.id}: car "${t.car}" does not exist.`;
+  }
+  const idle = parseInt($('idle').value, 10);
+  if (!(idle >= 15 && idle <= 3600)) return 'Idle time must be between 15 and 3600 seconds.';
+  return null;
+}
+
+function buildOutput() {
+  const out = { version: (cfg.version || 0) + 1, updatedAt: new Date().toISOString(),
+    idleResetSeconds: parseInt($('idle').value, 10), tablets: {}, cars: [] };
+  tablets.forEach(t => { const o = {}; if (t.name) o.name = t.name; if (t.car) o.car = t.car; out.tablets[t.id] = o; });
+  cfg.cars.forEach(c => {
+    const o = { ...c };
+    if (!o.ar) o.ar = o.en;
+    for (const f of ['qrEn', 'qrAr']) if (!o[f]) delete o[f];
+    out.cars.push(o);
+  });
+  return out;
+}
+
+async function save() {
+  const err = validate();
+  if (err) { setMsg(err, 'bad'); return; }
+  $('btnSave').disabled = true; setMsg('Publishing...');
+  try {
+    const cur = await fetch(`${API}?ref=${BRANCH}&t=${Date.now()}`, { headers: authHeaders(), cache: 'no-store' });
+    if (cur.status === 401 || cur.status === 403) throw new Error('Token rejected. Reconnect with a token that has Contents read/write.');
+    const sha = cur.ok ? (await cur.json()).sha : undefined;
+    const out = buildOutput();
+    const r = await fetch(API, {
+      method: 'PUT', headers: { ...authHeaders(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: 'Update kiosk settings from controller', content: b64encode(JSON.stringify(out, null, 2) + '\n'), sha, branch: BRANCH })
+    });
+    if (!r.ok) throw new Error('GitHub answered ' + r.status + ' ' + (await r.text()).slice(0, 120));
+    cfg.version = out.version;
+    markDirty(false);
+    setMsg('Published. Tablets pick this up within about a minute.', 'ok');
+  } catch (e) {
+    setMsg('Could not publish: ' + e.message, 'bad');
+    $('btnSave').disabled = false;
+  }
+}
+
+async function checkToken() {
+  const t = getToken();
+  if (!t) { $('conn').textContent = 'View only'; $('conn').className = 'status warn'; return; }
+  try {
+    const r = await fetch('https://api.github.com/repos/' + REPO, { headers: authHeaders() });
+    const ok = r.ok && (await r.json()).permissions?.push;
+    $('conn').textContent = ok ? 'Connected - you can publish' : 'Token cannot write to ' + REPO;
+    $('conn').className = 'status ' + (ok ? 'ok' : 'bad');
+  } catch { $('conn').textContent = 'Connection problem'; $('conn').className = 'status bad'; }
+}
+
+$('btnConnect').onclick = async () => {
+  const v = $('token').value.trim(); if (!v) return;
+  localStorage.setItem(tokenKey, v); $('token').value = '';
+  await checkToken(); try { await loadConfig(); } catch (e) { setMsg(e.message, 'bad'); }
+};
+$('btnForget').onclick = async () => { localStorage.removeItem(tokenKey); await checkToken(); markDirty(dirty); };
+$('btnAddTablet').onclick = () => { tablets.push({ id: '', name: '', car: '' }); renderTablets(); markDirty(); };
+$('btnAddCar').onclick = () => { cfg.cars.push({ name: '', en: '', ar: '', qrEn: '', qrAr: '' }); $('search').value = ''; renderCars(); markDirty(); window.scrollTo(0, document.body.scrollHeight); };
+$('btnSave').onclick = save;
+$('btnReload').onclick = () => loadConfig().catch(e => setMsg(e.message, 'bad'));
+$('search').oninput = renderCars;
+$('idle').oninput = () => markDirty();
+window.onbeforeunload = e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } };
+
+checkToken().then(() => loadConfig()).catch(e => setMsg(e.message, 'bad'));
+</script>
+</body>
+</html>
